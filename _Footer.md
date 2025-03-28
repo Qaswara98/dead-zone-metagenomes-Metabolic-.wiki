@@ -54,12 +54,6 @@ A reduced dataset from the original study is used to ensure feasibility. Samples
    - Analyze expression of key metabolic genes
 
 ### Extra/Optional Analyses
-- Refine taxonomy using GTDB-Tk
-- Compare bin abundances across oxygen gradients
-- Reconstruct full metabolic pathways (KEGG modules)
-- Conduct expression analysis for specific gene groups (e.g., oxidases, CAZymes)
-- Perform comparative genomics and ortholog clustering
-
 - Abundance of different organisms/bins. 
 - Refine taxonomic ID of assembled genomes. 
 - Metabolic pathway reconstructions for chosen bins 
