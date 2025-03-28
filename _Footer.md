@@ -60,6 +60,13 @@ A reduced dataset from the original study is used to ensure feasibility. Samples
 - Conduct expression analysis for specific gene groups (e.g., oxidases, CAZymes)
 - Perform comparative genomics and ortholog clustering
 
+- Abundance of different organisms/bins. 
+- Refine taxonomic ID of assembled genomes. 
+- Metabolic pathway reconstructions for chosen bins 
+- Analysis of expression data of chosen gene groups (i.e: respiratory genes, genes involved in carbohydrate metabolism, etc). 
+- Comparisons across bins (pathways, expression of certain genes groups, etc). 
+- Comparative genomics of bins 
+- Ortholog gene clustering of bins
 ## Directory Structure
 ```
 dead-zone-metagenomes/
