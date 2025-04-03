@@ -1,7 +1,7 @@
 # Project Plan: Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico "Dead Zone"
 
 ## Overview
-This project replicates and extends key analyses from Thrash et al. (2017), focusing on the metabolic roles of uncultivated bacterioplankton in the hypoxic "dead zone" of the northern Gulf of Mexico (nGOM). Due to computational limitations, all analyses will be performed on a curated subset of the original sequencing data.
+This project replicates and extends key analyses from Thrash et al. (2017) (Paper 3), focusing on the metabolic roles of uncultivated bacterioplankton in the hypoxic "dead zone" of the northern Gulf of Mexico (nGOM). Due to computational limitations, all analyses will be performed on a curated subset of the original sequencing data.
 
 ## Scientific Background
 Hypoxic zones are expanding globally due to nutrient-driven eutrophication. In the nGOM, these conditions lead to the formation of one of the world's largest seasonal "dead zones," severely impacting marine ecosystems. Despite extensive microbial activity during hypoxia, many of the dominant microbial lineages remain uncultivated, and their ecological functions are poorly understood.
@@ -18,49 +18,93 @@ Thrash et al. (2017) combined shotgun metagenomics and metatranscriptomics to ex
 ## Dataset
 A reduced dataset from the original study is used to ensure feasibility. Samples span a range of DO concentrations and were selected to capture diversity in microbial composition and function.
 
-## Analysis Workflow
+# Software and Tools
+
+## Reads Quality Control & Preprocessing
+- **FastQC** – assess initial read quality.
+- **Trimmomatic** – remove adapters and low-quality bases.
+
+## Metagenome Assembly
+- **Megahit** – highly efficient assembler for complex metagenomes.  
+- **SPAdes (optional)** – for hybrid assemblies (note high memory usage).
+
+## Assembly Evaluation
+- **QUAST** – for evaluating assembly metrics.
+- **MUMmerplot** – visualize alignments and contigs.
+
+## Binning
+- **MetaBAT** – automates binning based on tetranucleotide frequencies and abundance profiles.
+- **CheckM** – assess completeness, contamination, and basic taxonomic assignment.
+
+## Functional Annotation
+- **Prokka** – for quick structural and functional annotation of bacterial genomes.
+- **EggNOGmapper** – for deeper functional annotation and orthology assignment.
+
+## Taxonomic Classification
+- **GTDB-Tk** – accurate taxonomic assignment of MAGs.
+
+## RNA Mapping & Expression Analysis
+- **BWA** – align DNA reads (non-spliced).
+- **STAR** – spliced alignment of RNA-seq reads.
+- **SAMtools** – convert and sort SAM to BAM.
+- **HTSeq / featureCounts** – count RNA reads per gene.
+- **DESeq2** – analyze gene expression.
+
+## Visualization
+- **IGV** – for interactive genome annotation and expression visualization.
+- **ACT** – pairwise comparison between assemblies.
+
+## Optional: Genome Scaffolding (Hi-C-based)
+- **Yahs** – efficient scaffolder using Hi-C data (if chromatin structure reconstruction is desired).
+
+##  Analysis Workflow
 
 ### Core Analyses
+
 1. **Read Preprocessing**
-   - Quality assessment with FastQC
-   - Adapter trimming (..)
-   - Quality filtering (..)
-   - Post-trimming QC
+   - Assess quality with `FastQC`
+   - Trim adapters and low-quality bases using `Trimmomatic`
+   - Re-check quality post-trimming with `FastQC`
 
 2. **Metagenomic Assembly**
-   - Assemble reads into contigs using (..)
-   - Evaluate assembly metrics (contig length, N50, total assembly size)
+   - Assemble reads using `Megahit`
+   - Evaluate assembly quality with `QUAST`
+   - Optional: visualize alignments with `MUMmerplot`
 
 3. **Binning of Assembled Contigs**
-   - Generate bins using tetranucleotide frequencies and coverage profiles
-   - Visualize and refine bins with ESOM
+   - Perform binning with `MetaBAT`
 
-4. **Bin Quality Assessment**
-   - Estimate completeness and contamination using CheckM
-   - Manually curate bins exceeding quality thresholds
+4. **Phylogenetic Placement**
+   - Assign taxonomy using `GTDB-Tk` and ribosomal protein phylogenies
 
-5. **Phylogenetic Placement**
-   - Assign taxonomy using ribosomal protein concatenated trees
-   - Confirm with 16S rRNA gene sequences and CheckM marker gene analysis
+5. **Functional Annotation**
+   - Annotate genomes with `Prokka`
+     - Prefer `HMM` over `DIAMOND` for functional hits
 
-6. **Functional Annotation**
-   - Predict ORFs (Prodigal)
-   - Annotate with KEGG, COG, MetaCyc, and CAZy databases
-   - Identify genes involved in respiration, nitrogen and sulfur metabolism, and carbon processing
+6. **RNA Expression Analysis**
+   - Map reads with:
+     - `STAR` (for RNA-seq, splice-aware)
+     - `BWA` (for DNA mapping, splice-unaware)
+   - Process alignments with `SAMtools`
+   - Count reads using:
+     - `HTSeq` (more readable, but slower)
+     - `featureCounts` (faster, but stricter format)
+   - Perform expression analysis with `DESeq2`
+     - Note: statistical power may be limited in small datasets
 
-7. **RNA Expression Analysis**
-   - Map RNA reads to genome bins (e.g., using BWA or Bowtie2)
-   - Quantify expression (RPKM/TPM)
-   - Analyze expression of key metabolic genes
+---
 
-### Extra/Optional Analyses
-- Abundance of different organisms/bins. 
-- Refine taxonomic ID of assembled genomes. 
-- Metabolic pathway reconstructions for chosen bins 
-- Analysis of expression data of chosen gene groups (i.e: respiratory genes, genes involved in carbohydrate metabolism, etc). 
-- Comparisons across bins (pathways, expression of certain genes groups, etc). 
-- Comparative genomics of bins 
-- Ortholog gene clustering of bins
+###  Extra/Optional Analyses
+
+- Estimate **abundance** of bins across samples
+- Refine taxonomy using **GTDB-Tk** and manual curation
+- Perform **pathway reconstruction** using KEGG and MetaCyc annotations
+- Compare **gene expression across bins or gene families**
+  - Focus on: respiratory genes, CAZymes, nitrogen/sulfur pathways
+- Conduct **ortholog clustering** and **comparative genomics**
+- Optional: use **Hi-C scaffolding** with `Yahs` for chromosome-scale assemblies
+---
+
 ## Directory Structure
 ```
 dead-zone-metagenomes/
@@ -82,7 +126,6 @@ dead-zone-metagenomes/
 │   ├── binning/
 │   ├── annotation/
 │   └── expression_analysis/
-├── notebooks/
 │   └── 
 ├── docs/
 │   └── project_plan.md
