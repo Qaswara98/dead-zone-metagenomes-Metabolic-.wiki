@@ -109,24 +109,27 @@ A reduced dataset from the original study is used to ensure feasibility. Samples
 ```
 dead-zone-metagenomes/
 ├── data/
-│   ├── raw_reads/
-│   ├── trimmed_reads/
-│   ├── assemblies/
-│   ├── bins/
-│   └── metadata/
-├── results/
-│   ├── QC_reports/
-│   ├── annotation/
-│   ├── expression/
-│   ├── phylogenetics/
-│   └── figures/
+│   ├── raw_reads/            # Trimmed Paired DNA fastq.gz and untrimmed Paired RNA fastq.gz
+│   └── trimmed_rna_v2/       # Trimmed Paired RNA fastq.gz
+│
 ├── scripts/
-│   ├── preprocessing/
-│   ├── assembly/
-│   ├── binning/
-│   ├── annotation/
-│   └── expression_analysis/
-│   └── 
+│   ├── preprocessing/        # Trimming, FastQC, MultiQC
+│   ├── qc/                   # Assembly QC (QUAST)
+│   ├── assembly/             # Metagenome assembly (MEGAHIT)
+│   ├── binning/              # Depth profiling, MetaBAT2, CheckM, extraction
+│   ├── annotation/           # Prokka annotation
+│   └── mapping/              # Concatenate/index bins, RNA mapping, featureCounts
+│
+└── results/
+    ├── qc/                   # FastQC & MultiQC reports
+    ├── quast_dna/            # QUAST assembly QC
+    ├── assembly_dna/         # Assembled contigs
+    ├── depth/                # Contig coverage tables
+    ├── bins/                 # Raw MetaBAT2 draft genomes
+    ├── checkm/               # CheckM storage, lineage & QA tables
+    ├── bins_high_quality/    # Filtered MAG FASTAs
+    ├── annotation/           # Prokka outputs + merged GFF
+    └── mapping/              # Reference & RNA mapping + counts
 ├── docs/
 │   └── project_plan.md
 ├── README.md
