@@ -1,4 +1,4 @@
-# Project Plan: Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico "Dead Zone"
+# # Project Plan: Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico "Dead Zone"
 
 ## Overview
 This project replicates and extends key analyses from Thrash et al. (2017) (Paper 3), focusing on the metabolic roles of uncultivated bacterioplankton in the hypoxic "dead zone" of the northern Gulf of Mexico (nGOM). Due to computational limitations, all analyses will be performed on a curated subset of the original sequencing data.
@@ -26,7 +26,6 @@ A reduced dataset from the original study is used to ensure feasibility. Samples
 
 ## Metagenome Assembly
 - **Megahit** – highly efficient assembler for complex metagenomes.  
-- **SPAdes (optional)** – for hybrid assemblies (note high memory usage).
 
 ## Assembly Evaluation
 - **QUAST** – for evaluating assembly metrics.
@@ -45,10 +44,8 @@ A reduced dataset from the original study is used to ensure feasibility. Samples
 
 ## RNA Mapping & Expression Analysis
 - **BWA** – align DNA reads (non-spliced).
-- **STAR** – spliced alignment of RNA-seq reads.
 - **SAMtools** – convert and sort SAM to BAM.
-- **HTSeq / featureCounts** – count RNA reads per gene.
-- **DESeq2** – analyze gene expression.
+- **featureCounts** – count RNA reads per gene.
 
 ## Visualization
 - **IGV** – for interactive genome annotation and expression visualization.
@@ -87,10 +84,7 @@ A reduced dataset from the original study is used to ensure feasibility. Samples
      - `BWA` (for DNA mapping, splice-unaware)
    - Process alignments with `SAMtools`
    - Count reads using:
-     - `HTSeq` (more readable, but slower)
      - `featureCounts` (faster, but stricter format)
-   - Perform expression analysis with `DESeq2`
-     - Note: statistical power may be limited in small datasets
 
 ---
 
