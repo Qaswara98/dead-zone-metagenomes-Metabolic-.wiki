@@ -1,4 +1,4 @@
-# # Project Plan: Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico "Dead Zone"
+#  Project Plan: Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico "Dead Zone"
 
 ## Overview
 This project replicates and extends key analyses from Thrash et al. (2017) (Paper 3), focusing on the metabolic roles of uncultivated bacterioplankton in the hypoxic "dead zone" of the northern Gulf of Mexico (nGOM). Due to computational limitations, all analyses will be performed on a curated subset of the original sequencing data.
