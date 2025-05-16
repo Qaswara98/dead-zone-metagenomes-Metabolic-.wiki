@@ -31,7 +31,7 @@ DNA reads were co-assembled with MEGAHIT v1.2.9 using parameters optimised for l
 
 Following metagenomic co-assembly, the final contigs file was verified for existence and quality assessed using QUAST v5.0.2. The analysis was run in large-genome mode (`--large`) with k-mer statistics enabled (`--k-mer-stats`). QUAST generated comprehensive metrics including N50, total assembly length, GC content, and k-mer distributions to guide downstream binning and functional annotation.
 
-**Read Mapping to Assembled Contigs**
+##  Read Mapping to Assembled Contigs
 Prior to coverage profiling and binning, paired-end DNA reads from SRR4342129 and SRR4342133 were aligned back to the co-assembled contigs (`final.contigs.fa`) using BWA‐MEM (v0.7.18) and Samtools (v1.20). First, the contig FASTA was indexed with `bwa index`. Each sample’s forward and reverse trimmed reads were then mapped with `bwa mem -t 16`, piped directly into `samtools view -b` for BAM conversion and `samtools sort -` to produce coordinate-sorted BAM files. Sorted BAMs were indexed (`samtools index`) and summarised with `samtools flagstat` to record alignment statistics.
 
 ## Coverage Profiling
