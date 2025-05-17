@@ -10,7 +10,6 @@ This section briefly outlines the computational environment, data sources, and b
 
 Metagenomic and metatranscriptomic data were obtained from two sampling sites (D1 and D3) in the Northern Gulf “dead zone.” DNA sequence data comprise 2 × 150 bp paired-end reads for SRR4342129 and SRR4342133, and RNA data comprise untrimmed 2 × 150 bp paired-end reads for SRR4342137 and SRR4342139. All reads are available via NCBI SRA under the corresponding BioSample accessions. To facilitate rapid prototyping, analyses were initially limited to this representative subset.
 
-
 ## Quality Control
 
 Raw DNA and RNA FASTQ files were evaluated with FastQC, and the resulting reports were aggregated using MultiQC to determine whether adapter removal or trimming was necessary.
@@ -78,11 +77,18 @@ bwa mem -t $SLURM_NTASKS [index_prefix] [reads_1.fastq.gz] [reads_2.fastq.gz] \
 
 Sorted BAM files were then indexed (samtools index) and summarized with samtools flagstat. This per-MAG mapping yields individual alignment files and basic alignment statistics for each sample–bin combination, forming the basis for subsequent expression quantification.
 
+## Expression Quantification (featureCounts)
+
+Mapped RNA-seq reads for each high-quality MAG were quantified using featureCounts v2.0.3. For each MAG FASTA (`bin.*.fa`), the corresponding Prokka GFF was used to define CDS features. Paired-end BAM files for samples SRR4342137 and SRR4342139 were then passed to featureCounts.This produced per-MAG count tables summing read pairs across all CDS features, which were used for downstream normalisation and differential expression analyses.
+
 
 
 
 ---
 # Results
+
+
+## Quality Control
 
 ---
 # Discussion
