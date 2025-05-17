@@ -74,6 +74,7 @@ Trimmed paired‐end RNA-seq reads were aligned to each indexed MAG using BWA-ME
 bwa mem -t $SLURM_NTASKS [index_prefix] [reads_1.fastq.gz] [reads_2.fastq.gz] \
   | samtools view -Sb - \
   | samtools sort -@ $SLURM_NTASKS -m 1G -o [sorted.bam] -
+```
 
 Sorted BAM files were then indexed (samtools index) and summarized with samtools flagstat. This per-MAG mapping yields individual alignment files and basic alignment statistics for each sample–bin combination, forming the basis for subsequent expression quantification.
 
