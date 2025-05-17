@@ -42,6 +42,43 @@ Coverage profiling was performed on the coordinate-sorted BAM files produced in 
 
 Contigs from the co-assembly (`final.contigs.fa`) and the per-contig depth matrix (`depth.txt`) were used as input for MetaBAT2 (v2.12.1) to recover MAGs. MetaBAT2 was executed with eight threads (`-t 8`), specifying the contigs with `-i` and the depth matrix with `-a`. This step yielded a set of draft genome bins for subsequent quality assessment and annotation.
 
+## Bin Quality Assessment (CheckM)
+
+Completeness and contamination of MetaBAT2-recovered genome bins were evaluated using CheckM v1.1.3. The `checkm lineage_wf` pipeline (with `--reduced_tree` and `-x fa`) was executed on the `results/bins` directory, producing an extended statistics table (`results/checkm/bin_stats_ext.tsv`) that reports estimated completeness, contamination, strain heterogeneity, and marker lineage assignments for each bin.
+
+## Extraction of High-Quality Bins
+
+Bins meeting predefined quality thresholds (completeness ≥ 90%, contamination ≤ 5%) were identified by parsing the CheckM QA summary (`results/checkm/qa_summary/high_quality_bins.tsv`). For each high-quality bin, the corresponding FASTA file (`.fa`, `.fna`, or `.fasta`) was copied from `results/bins` into `results/checkm/bins_high_quality`, ensuring that only the highest-quality genome reconstructions advanced to downstream phylogenomic and functional analyses.
+
+## Phylogenetic Placement (GTDB-Tk)
+
+High-quality MAGs were taxonomically classified using GTDB-Tk v2.4.0. The `classify_wf` workflow was executed on all FASTA files in the `bins_high_quality` directory (`--genome_dir`). The ANI screening step was skipped (`--skip_ani_screen`). Output artefacts include a comprehensive taxonomy summary and placement files that provide standardised lineage assignments for each MAG.
+
+## Structural Annotation (Prokka)
+
+High-quality MAG FASTA files (`bin.*.fa`) were annotated with Prokka v1.45, specifying the bacterial kingdom (`--kingdom Bacteria`). Each bin was processed using eight CPU threads, and Prokka outputs—including predicted CDS, rRNAs, tRNAs, and GFF/annotation tables—were written to per-bin directories.
+
+## Functional Annotation (eggNOG-mapper)
+
+Predicted protein sequences (`*.faa`) from the Prokka output were functionally annotated with eggNOG-mapper v2.1.9 in Diamond mode. Each `.faa` file was queried against the eggNOG database (`5.0.0/rackham`) using `emapper.py` with an e-value cutoff of 1e-3 for seed orthologs and all GO evidence types. Results—orthology assignments, COG categories, KEGG pathways, and GO term mappings—were saved in per-bin subdirectories.
+
+## Indexing of High-Quality MAGs
+
+High-quality MAG FASTA files (`bin.*.fa`) were indexed individually with BWA v0.7.18 to prepare for RNA‐seq read alignment. The command `bwa index -p [output_prefix] [MAG_fasta]` was used to generate the BWT, PAC, and related index files. This strategy maintains a clear organization of reference indices for downstream per-MAG alignment.
+
+## MAG-Specific RNA-Seq Read Mapping
+
+Trimmed paired‐end RNA-seq reads were aligned to each indexed MAG using BWA-MEM and Samtools v1.20. For each MAG index (`[bin]/[bin]`), reads were mapped with:
+
+```bash
+bwa mem -t $SLURM_NTASKS [index_prefix] [reads_1.fastq.gz] [reads_2.fastq.gz] \
+  | samtools view -Sb - \
+  | samtools sort -@ $SLURM_NTASKS -m 1G -o [sorted.bam] -
+
+Sorted BAM files were then indexed (samtools index) and summarized with samtools flagstat. This per-MAG mapping yields individual alignment files and basic alignment statistics for each sample–bin combination, forming the basis for subsequent expression quantification.
+
+
+
 
 ---
 # Results
