@@ -142,7 +142,18 @@ Metagenomic binning of the co-assembled contigs yielded 84 preliminary genome bi
 | bin.79 | k__Bacteria (UID2495)                | 92.31            | 0.00              | 0.00                     |
 | bin.9  | k__Bacteria (UID3187)                | 91.35            | 3.42              | 20.00                    |
 
-## Taxonomy
+## Taxonomic Composition of High-Quality MAGs
+
+GTDB-Tk classification showed that the nine high-quality MAGs span five bacterial phyla. Two MAGs each were assigned to **Planctomycetota** (bin.27, bin.37), **Pseudomonadota** (bin.33, bin.5), **Marinisomatota** (bin.4, bin.79), and **Nitrospinota** (bin.66, bin.9), while one MAG belonged to **Actinomycetota** (bin.31). This distribution highlights a phylogenetically diverse set of near-complete genomes recovered.
+
+| Phylum             | Count | Bin IDs                      |
+|--------------------|-------|-------------------------------|
+| Planctomycetota    | 2     | bin.27, bin.37                |
+| Pseudomonadota     | 2     | bin.33, bin.5                 |
+| Marinisomatota     | 2     | bin.4, bin.79                 |
+| Nitrospinota       | 2     | bin.66, bin.9                 |
+| Actinomycetota     | 1     | bin.31                        |
+
 
 ////
 ## Expression Profiling
