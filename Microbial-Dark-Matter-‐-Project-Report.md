@@ -104,7 +104,7 @@ Altogether, these QC insights guide targeted preprocessing steps—end-trimming 
 
 After adapter‐ and quality‐trimming with **Trimmomatic** (removing the first 5 biased bases, trimming TruSeq adapter remnants, and discarding reads shorter than 36 bp), the dataset was reduced from 1,304,686 to 1,275,432 reads (97.8 % retention), with a mean read length of 98 bp. Post‐trim FastQC revealed a uniform per‐base quality profile, maintaining median Phred scores ≥ 30 across all positions and eliminating the spatial tile‐based variation previously observed. The per-base sequence content bias at read starts was resolved (Pass), and the GC-content distribution narrowed to ± 2 % around the 44 % mean (Pass). Adapter contamination fell below 0.1 % at all positions, and sequence duplication levels dropped to under 0.5 %, confirming effective removal of PCR artifacts and adapter fragments. These improvements ensure a high-quality, bias-reduced dataset ready for robust downstream alignment and expression analysis. 
 
-![General Statistics Post-Preprocessing Quality Control][base_seq]
+![General Statistics Post-Preprocessing Quality Control][general_stats]
 
 [base_seq]: https://raw.githubusercontent.com/Qaswara98/dead-zone-metagenomes-Metabolic-/main/figures/QC/General_Statistics.png 
 
