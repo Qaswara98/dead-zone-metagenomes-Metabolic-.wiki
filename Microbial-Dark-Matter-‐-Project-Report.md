@@ -92,7 +92,7 @@ After evaluating the untrimmed RNA-seq data with FastQC, it was observed to have
 Two modules indicated content biases that must be addressed. The per-base sequence content module failed due to a non-random nucleotide distribution at the start of reads—likely a remnant of random hexamer priming bias—so it will be trimmed of the first few bases in downstream processing. The per-sequence GC content module issued a warning because individual read GC percentages varied by ± 5 % around the mean; however, this modest spread does not suggest contamination. The per-base N content module passed with no ambiguous (“N”) bases detected.
 
 Quality control also flagged duplication and overrepresented sequence issues. The sequence duplication levels module showed that approximately 2 % of reads were exact duplicates—consistent with PCR artefacts in a high-complexity library—so we plan to apply deduplication or downsampling during preprocessing. The overrepresented sequences module detected TruSeq adapter remnants at ~1.34 % frequency, along with a few high-frequency unannotated k-mers; these will be removed using adapter-aware trimming prior to alignment.
-![Per base sequence content for SRR4342137.1](figures/QC/base_sequence _content.png)
+![Per base sequence content for SRR4342137.1](figures/QC/base_sequence_content.png)
 
 Altogether, these QC insights guide targeted preprocessing steps—end-trimming of biased bases, adapter removal, and PCR duplicate filtering—to ensure a clean, high-quality dataset for downstream analyses.
 
