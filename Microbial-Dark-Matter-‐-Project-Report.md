@@ -106,7 +106,8 @@ After adapter‐ and quality‐trimming with **Trimmomatic** (removing the first
 
 ![General Statistics Post-Preprocessing Quality Control][general_stats]
 
-[base_seq]: https://raw.githubusercontent.com/Qaswara98/dead-zone-metagenomes-Metabolic-/main/figures/QC/General_Statistics.png 
+[general_stats]: https://raw.githubusercontent.com/Qaswara98/dead-zone-metagenomes-Metabolic-/main/figures/QC/General_Statistics.png
+ 
 
 ---
 # Discussion
