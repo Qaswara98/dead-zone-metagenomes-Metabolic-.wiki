@@ -121,6 +121,32 @@ The cumulative length plot (Figure 1) shows a steep initial rise, reaching ~60 M
 
 [assembly_cuml]: https://raw.githubusercontent.com/Qaswara98/dead-zone-metagenomes-Metabolic-/main/figures/QC/assembly_cumulative_length.jpeg
 
+## Coverage Profiling
+
+Coverage profiling revealed a classic long-tailed abundance distribution across contigs in both samples. In SRR4342129, per-contig coverage spanned from 0× (contigs with no read recruitment) up to 309× for the most abundant sequences, with a median depth of 3.0×. Likewise, in SRR4342133 coverage ranged from 0× to 761×, with a median of 2.6×. These statistics reflect that while a handful of contigs—likely derived from highly abundant taxa or multicopy elements—are deeply covered, the majority of assembled contigs receive only a few reads each, consistent with the high microbial diversity and uneven species abundances in the Northern Gulf “dead zone.” This uneven coverage underpins our subsequent binning strategy, ensuring that both rare and dominant community members are captured in metagenome-assembled genomes.
+
+## MAG Recovery
+
+Metagenomic binning of the co-assembled contigs yielded 84 preliminary genome bins. CheckM quality assessment identified nine high-quality (HQ) metagenome-assembled genomes (MAGs) that met the criteria of ≥90 % completeness and ≤5 % contamination. These HQ MAGs exhibited an average completeness of 94.9 % (range: 90.9 – 98.9 %) and mean contamination of 1.7 % (range: 0.0 – 4.3 %). The remaining bins either fell below the completeness threshold or exceeded acceptable contamination levels and were excluded from downstream analyses. This stringent selection ensures that only near-complete, low-contamination genomes inform subsequent taxonomic and functional interpretations.
+
+
+| Bin ID | Marker lineage                       | Completeness (%) | Contamination (%) | Strain heterogeneity (%) |
+|--------|--------------------------------------|------------------|-------------------|--------------------------|
+| bin.27 | k__Bacteria (UID2565)                | 90.89            | 1.15              | 0.00                     |
+| bin.31 | k__Bacteria (UID1453)                | 95.73            | 3.09              | 20.00                    |
+| bin.33 | f__Rhodobacteraceae (UID3340)        | 91.72            | 1.79              | 55.56                    |
+| bin.37 | k__Bacteria (UID2565)                | 96.48            | 1.15              | 0.00                     |
+| bin.4  | k__Bacteria (UID2495)                | 98.90            | 0.00              | 0.00                     |
+| bin.5  | c__Gammaproteobacteria (UID4274)     | 98.65            | 1.84              | 0.00                     |
+| bin.66 | k__Bacteria (UID3187)                | 93.11            | 4.27              | 16.67                    |
+| bin.79 | k__Bacteria (UID2495)                | 92.31            | 0.00              | 0.00                     |
+| bin.9  | k__Bacteria (UID3187)                | 91.35            | 3.42              | 20.00                    |
+
+## Taxonomy
+
+////
+## Expression Profiling
+
 ---
 # Discussion
 
