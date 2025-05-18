@@ -119,7 +119,7 @@ The cumulative length plot (Figure 1) shows a steep initial rise, reaching ~60 M
 
 ![Figure 1: Cumulative assembly length as a function of contig rank][assembly_cuml]
 
-[assembly_cuml]: https://raw.githubusercontent.com/Qaswara98/dead-zone-metagenomes-Metabolic-/main/figures/QC/figures/QC/assembly_cumulative_length.png
+[assembly_cuml]: https://raw.githubusercontent.com/Qaswara98/dead-zone-metagenomes-Metabolic-/main/figures/QC/assembly_cumulative_length.png
 
 ---
 # Discussion
