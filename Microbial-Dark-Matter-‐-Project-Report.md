@@ -117,11 +117,9 @@ The draft metagenomic assembly comprised **19,344** contigs of at least 3 kb (an
 
 The cumulative length plot (Figure 1) shows a steep initial rise, reaching ~60 Mbp within the first 2,400 largest contigs and tapering off toward the full 142 Mbp by contig ~19,200, indicating a long tail of smaller fragments contributing progressively smaller amounts to the total assembly. Overall, these metrics reflect a high‐complexity community assembly with a broad distribution of contig sizes and a relatively balanced GC composition, suitable for downstream binning and functional annotation.
 
----
-
 ![Figure 1: Cumulative assembly length as a function of contig rank][assembly_cuml]
 
-[assembly_cuml]: https://raw.githubusercontent.com/Qaswara98/dead-zone-metagenomes-Metabolic-/main/figures/QC/assembly_cumulative_length.png
+[assembly_cuml]: https://raw.githubusercontent.com/Qaswara98/dead-zone-metagenomes-Metabolic-/main/figures/QC/figures/QC/assembly_cumulative_length.png
 
 ---
 # Discussion
