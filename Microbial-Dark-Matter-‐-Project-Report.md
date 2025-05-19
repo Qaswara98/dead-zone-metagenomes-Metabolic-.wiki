@@ -168,14 +168,22 @@ GTDB-Tk classification showed that the nine high-quality MAGs span five bacteria
 
 
 
-
+## Gene Expression Profiling
 Across all nine high‐quality MAGs, the top ten most highly expressed genes in each genome accounted for a substantial fraction of the transcript pool, with several MAGs dominated by a single locus. For example, in **bin.27** the gene *DHHEIKPB_01166* represented ~45 % of all mapped reads, while **bin.31** showed a similarly skewed expression profile for *LNGHCCKN_01171* (~35 %). In contrast, bins such as **bin.33** and **bin.37** had a more even distribution among their top ten genes, each contributing <15 % individually. Notably, **bin.79** was dominated by *NKLFNINJ_01002*, which comprised ~48 % of its total expression, whereas **bin.66**’s highest‐expressed gene *GPPNNHHP_01812* reached ~28 %. Across samples **SRR4342137** (red) and **SRR4342139** (blue), many of the same genes remained in the top ten but shifted in relative abundance, indicating condition‐specific transcriptional dynamics. This high‐resolution view of per‐gene expression highlights both conserved “housekeeping” functions and MAG‐specific “hotspot” genes that drive the dominant transcriptomic signals in each genome.  
 ![Figure : Top 10 expressed genes per MAG][gene_expression]
 
 [gene_expression]: https://raw.githubusercontent.com/Qaswara98/dead-zone-metagenomes-Metabolic-/main/figures/QC/bin_gene_expression_top10_barplot.png
 
-////
-## Expression Profiling
+## Extra analyses: 
+### Abundance Estimation of High-Quality MAGs
+Relative abundance of each high-quality MAG was estimated by summing contig coverage×length and normalizing to the total covered bases per sample. In the DNA sample **SRR4342129**, bin.37 was the most abundant genome (≈28 % of total recruitment), followed by bin.33 (≈25 %), bin.31 (≈20 %) and bin.27 (≈15 %). The remaining MAGs each contributed <10 %. In the second DNA sample **SRR4342133**, bin.37 increased further to ≈40 %, with bin.33 at ≈30 % and bin.27 and bin.31 both around 15–20 %. Minor constituents (bins 5, 9, 66, 79, 4) each accounted for <10 % of the community.  
+
+A stacked‐bar summary (right panel) illustrates these shifts in community composition: while the same nine genomes dominate both samples, their relative proportions differ, highlighting dynamic changes in microbial population structure between SRR4342129 and SRR4342133.  
+
+![Figure : Abundance Estimation of High-Quality MAGs][Abundance_Estimation]
+
+[Abundance_Estimation]: https://raw.githubusercontent.com/Qaswara98/dead-zone-metagenomes-Metabolic-/main/figures/QC/combined_bin_abundance_viz.png
+
 
 ////
 
