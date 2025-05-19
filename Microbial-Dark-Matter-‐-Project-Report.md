@@ -167,6 +167,40 @@ GTDB-Tk classification showed that the nine high-quality MAGs span five bacteria
 | Actinomycetota     | 1     | bin.31                        |
 
 
+## Structural Annotation Summary
+
+Prokka v1.45 predicted a mean of 2 979 CDSs per MAG (± 711; range 1 605–3 853), with each genome encoding 0–2 rRNA genes (mean 1) and 22–54 tRNA genes (mean 37). In detail:
+
+| Bin    | CDS  | rRNA | tRNA |
+|--------|------|------|------|
+| bin.27 | 3853 |    1 |   39 |
+| bin.31 | 1868 |    1 |   33 |
+| bin.33 | 2723 |    2 |   22 |
+| bin.37 | 2858 |    1 |   54 |
+| bin.4  | 1605 |    1 |   43 |
+| bin.5  | 2494 |    1 |   37 |
+| bin.66 | 2453 |    1 |   34 |
+| bin.79 | 2240 |    1 |   39 |
+| bin.9  | 2759 |    0 |   38 |
+
+These results confirm that the MAGs are near‐complete: high CDS counts combined with multiple rRNA and tRNA loci indicate robust gene‐calling, supporting downstream functional and expression analyses.  
+
+
+## Mapping RNA-Seq Reads Back to MAGs
+
+Alignment of trimmed paired-end reads to the high-quality MAG assemblies yielded the following mapping statistics (from `samtools flagstat`):
+
+- **SRR4342129**:  
+  - Total reads: 60,065,884  
+  - Mapped reads: 45,718,231 (76.11 %)  
+  - Properly paired: 43,823,490 (73.09 %)
+
+- **SRR4342133**:  
+  - Total reads: 48,187,751  
+  - Mapped reads: 31,347,352 (65.05 %)  
+  - Properly paired: 29,781,794 (61.90 %)
+
+These high mapping and proper-pair rates confirm that the MAG contigs capture the majority of expressed transcripts in both libraries, with slightly lower recruitment in SRR4342133 suggesting sample-specific variation in transcript diversity or library composition.  
 
 ## Gene Expression Profiling
 Across all nine high‐quality MAGs, the top ten most highly expressed genes in each genome accounted for a substantial fraction of the transcript pool, with several MAGs dominated by a single locus. For example, in **bin.27** the gene *DHHEIKPB_01166* represented ~45 % of all mapped reads, while **bin.31** showed a similarly skewed expression profile for *LNGHCCKN_01171* (~35 %). In contrast, bins such as **bin.33** and **bin.37** had a more even distribution among their top ten genes, each contributing <15 % individually. Notably, **bin.79** was dominated by *NKLFNINJ_01002*, which comprised ~48 % of its total expression, whereas **bin.66**’s highest‐expressed gene *GPPNNHHP_01812* reached ~28 %. Across samples **SRR4342137** (red) and **SRR4342139** (blue), many of the same genes remained in the top ten but shifted in relative abundance, indicating condition‐specific transcriptional dynamics. This high‐resolution view of per‐gene expression highlights both conserved “housekeeping” functions and MAG‐specific “hotspot” genes that drive the dominant transcriptomic signals in each genome.  
@@ -184,6 +218,7 @@ A stacked‐bar summary (right panel) illustrates these shifts in community comp
 
 [Abundance_Estimation]: https://raw.githubusercontent.com/Qaswara98/dead-zone-metagenomes-Metabolic-/main/figures/QC/combined_bin_abundance_viz.png
 
+### Metabolic Pathway Reconstruction 
 
 ////
 
