@@ -81,8 +81,20 @@ Sorted BAM files were then indexed (samtools index) and summarized with samtools
 
 Mapped RNA-seq reads for each high-quality MAG were quantified using featureCounts v2.0.3. For each MAG FASTA (`bin.*.fa`), the corresponding Prokka GFF was used to define CDS features. Paired-end BAM files for samples SRR4342137 and SRR4342139 were then passed to featureCounts.This produced per-MAG count tables summing read pairs across all CDS features, which were used for downstream normalisation and differential expression analyses.
 
+## Analysis of activity (expression level) of different bins. 
+### Gene Expression Profiling
 
+Per‐gene transcription levels for each high‐quality MAG were quantified by importing `featureCounts` outputs into R (v4.2.3). Gene‐level raw counts for samples **SRR4342137** and **SRR4342139** were reshaped to long format with and normalized within each MAG–sample group to percent relative expression. Prokka GFF annotations were parsed to link each gene ID to its product name (defaulting to “hypothetical protein” when absent). For each MAG, the ten genes exhibiting the highest maximum relative expression across both samples were identified, and their percent‐expression values plotted as horizontal bar charts facetted by MAG using.This workflow highlights the most actively transcribed genes per genome, enabling direct comparison of transcriptional profiles across environmental conditions.  
 
+## Extra analyses: 
+### Abundance Estimation of High-Quality MAGs
+
+In this step, all computations were performed in Python (v3.8.7). Per‐contig sequencing depth values from (depth.txt) were combined with contig lengths to compute genome‐wide abundance estimates for each high‐quality MAG. For each bin FASTA in `bins_high_quality/`, contig identifiers were extracted and used to subset the depth table. Raw abundance was calculated by summing the product of per‐contig average coverage and contig length across all contigs within a bin, yielding total covered bases per sample. These raw values were then normalised to percent abundance by dividing each bin’s covered‐base total by the aggregate covered‐base sum in that sample and multiplying by 100. 
+
+### Refine taxonomic ID of assembled genomes 
+
+### Metabolic Pathway Reconstruction 
+KO identifiers for each high-quality MAG were parsed from eggNOG-mapper annotations into individual KO lists (one per MAG). Metabolic pathway diagrams were generated using the **Pathview** R package (v1.36.0) in KEGG native mode
 
 ---
 # Results
@@ -155,8 +167,18 @@ GTDB-Tk classification showed that the nine high-quality MAGs span five bacteria
 | Actinomycetota     | 1     | bin.31                        |
 
 
+
+
+Across all nine high‐quality MAGs, the top ten most highly expressed genes in each genome accounted for a substantial fraction of the transcript pool, with several MAGs dominated by a single locus. For example, in **bin.27** the gene *DHHEIKPB_01166* represented ~45 % of all mapped reads, while **bin.31** showed a similarly skewed expression profile for *LNGHCCKN_01171* (~35 %). In contrast, bins such as **bin.33** and **bin.37** had a more even distribution among their top ten genes, each contributing <15 % individually. Notably, **bin.79** was dominated by *NKLFNINJ_01002*, which comprised ~48 % of its total expression, whereas **bin.66**’s highest‐expressed gene *GPPNNHHP_01812* reached ~28 %. Across samples **SRR4342137** (red) and **SRR4342139** (blue), many of the same genes remained in the top ten but shifted in relative abundance, indicating condition‐specific transcriptional dynamics. This high‐resolution view of per‐gene expression highlights both conserved “housekeeping” functions and MAG‐specific “hotspot” genes that drive the dominant transcriptomic signals in each genome.  
+![Figure : Top 10 expressed genes per MAG][gene_expression]
+
+[gene_expression]: https://raw.githubusercontent.com/Qaswara98/dead-zone-metagenomes-Metabolic-/main/figures/QC/bin_gene_expression_top10_barplot.png
+
 ////
 ## Expression Profiling
+
+////
+
 
 ---
 # Discussion
