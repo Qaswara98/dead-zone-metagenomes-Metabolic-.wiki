@@ -11,7 +11,11 @@ The findings contribute valuable insight into the ecological strategies of micro
 ---
 # Methods and Materials
 
-This section briefly outlines the computational environment, data sources, and bioinformatic workflows used in our study. All analyses were conducted on UPPMAX’s “snowy” cluster and managed with SLURM job submissions.
+This section briefly outlines the computational environment, data sources, and bioinformatic workflows used in our study. All analyses were conducted on UPPMAX’s “snowy” cluster and managed with SLURM job submissions.Below id the workflow of the section.
+![The workflow of the methods and material section][methods_workflow]
+
+[methods_workflow]: https://raw.githubusercontent.com/Qaswara98/dead-zone-metagenomes-Metabolic-/main/figures/QC/methods_and _material_workflow.jpg
+
 ## Dataset
 
 Metagenomic and metatranscriptomic data were obtained from two sampling sites (D1 and D3) in the Northern Gulf “dead zone.” DNA sequence data comprise 2 × 150 bp paired-end reads for SRR4342129 and SRR4342133, and RNA data comprise untrimmed 2 × 150 bp paired-end reads for SRR4342137 and SRR4342139. All reads are available via NCBI SRA under the corresponding BioSample accessions. To facilitate rapid prototyping, analyses were initially limited to this representative subset.
