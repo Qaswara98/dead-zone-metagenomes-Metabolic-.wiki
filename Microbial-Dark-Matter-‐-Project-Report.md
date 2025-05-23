@@ -11,9 +11,10 @@ The findings contribute valuable insight into the ecological strategies of micro
 ---
 # Methods and Materials
 
-This section briefly outlines the computational environment, data sources, and bioinformatic workflows used in our study. All analyses were conducted on UPPMAX’s “snowy” cluster and managed with SLURM job submissions.Below id the workflow of the section.
-![The workflow of the methods and material section][methods_workflow]
-![The workflow of the methods and material section](https://raw.githubusercontent.com/Qaswara98/dead-zone-metagenomes-Metabolic-/main/figures/QC/methods_and_material_workflow.jpg)
+This section briefly outlines the computational environment, data sources, and bioinformatic workflows used in our study. All analyses were conducted on UPPMAX’s “snowy” cluster and managed with SLURM job submissions. Below is the workflow of the section.
+
+![The workflow of the methods and material section](https://raw.githubusercontent.com/Qaswara98/dead-zone-metagenomes- 
+                                                    Metabolic-/main/figures/QC/methods_and_material_workflow.jpg)
 
 ## Dataset
 
