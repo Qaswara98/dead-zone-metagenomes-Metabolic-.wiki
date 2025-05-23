@@ -1,145 +1,114 @@
-#  Project Plan: Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico "Dead Zone"
-
-## Overview
-This project replicates and extends key analyses from Thrash et al. (2017) (Paper 3), focusing on the metabolic roles of uncultivated bacterioplankton in the hypoxic "dead zone" of the northern Gulf of Mexico (nGOM). Due to computational limitations, all analyses will be performed on a curated subset of the original sequencing data.
-
-## Scientific Background
-Hypoxic zones are expanding globally due to nutrient-driven eutrophication. In the nGOM, these conditions lead to the formation of one of the world's largest seasonal "dead zones," severely impacting marine ecosystems. Despite extensive microbial activity during hypoxia, many of the dominant microbial lineages remain uncultivated, and their ecological functions are poorly understood.
-
-Thrash et al. (2017) combined shotgun metagenomics and metatranscriptomics to explore the genomes and activity of these uncultivated lineages, identifying their roles in nitrogen, sulfur, and carbon cycling.
-
-## Objectives
-- Assemble and bin metagenomic sequences from hypoxic and oxic water samples
-- Assign taxonomy to genome bins using phylogenetic and marker gene methods
-- Functionally annotate bins and predict metabolic pathways
-- Map metatranscriptomic data to assess gene expression and metabolic activity
-- Explore lineage-specific contributions to key biogeochemical processes
-
-## Dataset
-A reduced dataset from the original study is used to ensure feasibility. Samples span a range of DO concentrations and were selected to capture diversity in microbial composition and function.
-
-# Software and Tools
-
-## Reads Quality Control & Preprocessing
-- **FastQC** – assess initial read quality.
-- **Trimmomatic** – remove adapters and low-quality bases.
-
-## Metagenome Assembly
-- **Megahit** – highly efficient assembler for complex metagenomes.  
-
-## Assembly Evaluation
-- **QUAST** – for evaluating assembly metrics.
-- **MUMmerplot** – visualize alignments and contigs.
-
-## Binning
-- **MetaBAT** – automates binning based on tetranucleotide frequencies and abundance profiles.
-- **CheckM** – assess completeness, contamination, and basic taxonomic assignment.
-
-## Functional Annotation
-- **Prokka** – for quick structural and functional annotation of bacterial genomes.
-- **EggNOGmapper** – for deeper functional annotation and orthology assignment.
-
-## Taxonomic Classification
-- **GTDB-Tk** – accurate taxonomic assignment of MAGs.
-
-## RNA Mapping & Expression Analysis
-- **BWA** – align DNA reads (non-spliced).
-- **SAMtools** – convert and sort SAM to BAM.
-- **featureCounts** – count RNA reads per gene.
-
-## Visualization
-- **IGV** – for interactive genome annotation and expression visualization.
-- **ACT** – pairwise comparison between assemblies.
-
-## Optional: Genome Scaffolding (Hi-C-based)
-- **Yahs** – efficient scaffolder using Hi-C data (if chromatin structure reconstruction is desired).
-
-##  Analysis Workflow
-
-### Core Analyses
-
-1. **Read Preprocessing**
-   - Assess quality with `FastQC`
-   - Trim adapters and low-quality bases using `Trimmomatic`
-   - Re-check quality post-trimming with `FastQC`
-
-2. **Metagenomic Assembly**
-   - Assemble reads using `Megahit`
-   - Evaluate assembly quality with `QUAST`
-   - Optional: visualize alignments with `MUMmerplot`
-
-3. **Binning of Assembled Contigs**
-   - Perform binning with `MetaBAT`
-
-4. **Phylogenetic Placement**
-   - Assign taxonomy using `GTDB-Tk` and ribosomal protein phylogenies
-
-5. **Functional Annotation**
-   - Annotate genomes with `Prokka`
-     - Prefer `HMM` over `DIAMOND` for functional hits
-
-6. **RNA Expression Analysis**
-   - Map reads with:
-     - `STAR` (for RNA-seq, splice-aware)
-     - `BWA` (for DNA mapping, splice-unaware)
-   - Process alignments with `SAMtools`
-   - Count reads using:
-     - `featureCounts` (faster, but stricter format)
+# Project Plan  
+**Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”**
 
 ---
 
-###  Extra/Optional Analyses
+## 1 Overview  
+We replicate and extend Thrash *et al.* 2017 to clarify the metabolic potential and in-situ activity of dominant **uncultivated** bacterioplankton during seasonal hypoxia in the northern Gulf of Mexico (nGOM).A representative, down-sampled subset of the original reads keeps compute and storage needs manageable.
 
-- Estimate **abundance** of bins across samples
-- Refine taxonomy using **GTDB-Tk** and manual curation
-- Perform **pathway reconstruction** using KEGG and MetaCyc annotations
-- Compare **gene expression across bins or gene families**
-  - Focus on: respiratory genes, CAZymes, nitrogen/sulfur pathways
-- Conduct **ortholog clustering** and **comparative genomics**
-- Optional: use **Hi-C scaffolding** with `Yahs` for chromosome-scale assemblies
 ---
 
-## Directory Structure
-```
-dead-zone-metagenomes/
-├── data/
-│   ├── raw_reads/            # Trimmed Paired DNA fastq.gz and untrimmed Paired RNA fastq.gz
-│   └── trimmed_rna_v2/       # Trimmed Paired RNA fastq.gz
-│
-├── scripts/
-│   ├── preprocessing/        # Trimming, FastQC, MultiQC
-│   ├── qc/                   # Assembly QC (QUAST)
-│   ├── assembly/             # Metagenome assembly (MEGAHIT)
-│   ├── binning/              # Depth profiling, MetaBAT2, CheckM, extraction
-│   ├── annotation/           # Prokka annotation
-│   └── mapping/              # Concatenate/index bins, RNA mapping, featureCounts
-│
-└── results/
-    ├── qc/                   # FastQC & MultiQC reports
-    ├── quast_dna/            # QUAST assembly QC
-    ├── assembly_dna/         # Assembled contigs
-    ├── depth/                # Contig coverage tables
-    ├── bins/                 # Raw MetaBAT2 draft genomes
-    ├── checkm/               # CheckM storage, lineage & QA tables
-    ├── bins_high_quality/    # Filtered MAG FASTAs
-    ├── annotation/           # Prokka outputs + merged GFF
-    └── mapping/              # Reference & RNA mapping + counts
-├── docs/
-│   └── project_plan.md
-├── README.md
-└── environment.yml
-```
+## 2 Scientific Background  
+Nutrient-driven eutrophication fuels expansive coastal hypoxia (“dead zones”). Although microbial respiration drives oxygen loss, many abundant taxa remain uncultured and poorly characterised.Thrash *et al.* combined shotgun **metagenomics** and **metatranscriptomics** to assemble dozens of high-quality MAGs and linked them to nitrogen, sulfur and carbon cycling.Re-analysing these data with modern tools will sharpen our understanding of lineage-specific functions.
 
-## Deliverables
-- High-quality genome bins (MAGs)
-- Annotated gene catalogs with taxonomic and functional profiles
-- Expression heatmaps and metabolic reconstructions
-- Summary figures and comparative plots
-- Final written report and notebook outlining key findings
+---
 
-## Broader Impact
-This project contributes to understanding microbial adaptation and ecosystem function in hypoxic marine zones. By characterizing the metabolic potential and activity of uncultivated microbes, we enhance our ability to model and potentially mitigate nutrient-driven hypoxia in coastal systems.
+## 3 Objectives  
+1. **Co-assemble** metagenomic reads and recover high-quality MAGs.  
+2. Assign robust **taxonomy** using the Genome Taxonomy Database (GTDB).  
+3. Functionally annotate MAGs and **reconstruct KEGG pathways**.  
+4. Map RNA-seq reads to MAGs, quantify gene expression, and identify lineage-specific roles in hypoxia-relevant processes.  
+5. Estimate **relative DNA abundance** of each MAG across oxic–hypoxic gradients.
 
-## References
-Thrash JC, Seitz KW, Baker BJ, et al. (2017). Metabolic roles of uncultivated bacterioplankton lineages in the northern Gulf of Mexico "dead zone". *mBio*, 8(5), e01017-17. https://doi.org/10.1128/mBio.01017-17
+---
 
+## 4 Datasets  
+
+| Library | Accession | Environment |
+|---------|-----------|-------------|
+| DNA-1   | SRR4342129 | Hypoxic |
+| DNA-2   | SRR4342133 | Oxic |
+| RNA-1   | SRR4342137 | Hypoxic |
+| RNA-2   | SRR4342139 | Oxic |
+
+---
+
+## 5 Software & Toolchain  
+
+| Stage | Primary tool(s) | Version(s) / notes |
+|-------|-----------------|--------------------|
+| Raw-read QC | FastQC · MultiQC | 0.12.1 · 1.18 |
+| Read trimming | Trimmomatic | 0.39 (RNA only) |
+| Metagenome assembly | MEGAHIT | 1.2.9 (`--preset meta-large`) |
+| Assembly QC | QUAST | 5.0.2 |
+| Coverage profiling | `jgi_summarize_bam_contig_depths` | (MetaBAT suite) |
+| Binning | MetaBAT2 | 2.12.1 |
+| Bin quality | CheckM | 1.1.3 — keep ≥ 90 % / ≤ 5 % |
+| Taxonomy | GTDB-Tk | 2.4.0 (GTDB R214) |
+| Structural annotation | Prokka | 1.45 |
+| Functional annotation | eggNOG-mapper | 2.1.9 |
+| Pathway mapping | Pathview (R) | KEGG overlays |
+| RNA mapping | BWA-MEM · SAMtools | 0.7.17 · 1.20 |
+| Expression counts | featureCounts | 2.0.3 |
+| Abundance calc. | Python / R | `coverage × contig_length ➜ %` |
+
+---
+
+## 6 Analysis Workflow  
+
+### 6.1 Quality Control & Trimming  
+* FastQC → MultiQC summary  
+* Trimmomatic on RNA (DNA left untrimmed)  
+* Re-run FastQC to confirm improvements  
+
+### 6.2 Metagenome Co-assembly  
+* MEGAHIT on combined DNA reads  
+* Filter contigs < 1 kb  
+* QUAST report (N50, L50, GC, largest contig)  
+
+### 6.3 Coverage Profiling & Binning  
+* Map DNA reads → contigs (BWA-MEM)  
+* `jgi_summarize_bam_contig_depths` to create depth matrix  
+* MetaBAT2 binning  
+* CheckM; retain **high-quality MAGs**  
+
+### 6.4 Taxonomy & Annotation  
+* GTDB-Tk classification  
+* Prokka structural annotation  
+* eggNOG-mapper functional annotation  
+* Pathview: KO lists → KEGG pathway diagrams  
+
+### 6.5 RNA-seq Mapping & Expression  
+* Concatenate HQ MAGs → reference FASTA  
+* Index and map RNA reads (BWA-MEM)  
+* Sort & index BAMs (SAMtools)  
+* featureCounts using Prokka GFF → CDS counts  
+* Normalise (TPM) and plot top-expressed genes  
+
+### 6.6 MAG Abundance & Differential Patterns  
+* Calculate % abundance (`coverage × length`)  
+* Compare oxic vs hypoxic stations; integrate with expression data  
+
+### 6.7 Reporting & Visualisation  
+* Heatmaps (gene expression by MAG & station)  
+* Barplots (MAG abundance vs dissolved O₂)  
+* Pathview KEGG diagrams (N, S, C cycling)  
+
+---
+
+## 7 Deliverables  
+* **High-quality MAG collection** (FASTA, CheckM report, GTDB taxonomy)  
+* **Annotated gene catalogues** (KO / COG tables)  
+* **KEGG pathway figures** per lineage  
+* **Expression & abundance plots** (heatmaps, barplots)  
+* **Written report** linking DNA potential to RNA activity  
+
+---
+
+## 8 Broader Impact  
+Deciphering the metabolic repertoire and real-time activity of uncultivated nGOM bacterioplankton will refine coastal biogeochemical models and may guide nutrient-reduction strategies that shrink hypoxic zones worldwide.
+
+---
+
+## 9 Key Reference  
+Thrash JC, Seitz KW, Baker BJ *et al.* (2017) *mBio* 8(5): e01017-17. https://doi.org/10.1128/mBio.01017-17
