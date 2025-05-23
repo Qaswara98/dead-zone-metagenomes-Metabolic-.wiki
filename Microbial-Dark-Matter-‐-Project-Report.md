@@ -230,9 +230,3 @@ A stacked‐bar summary (right panel) illustrates these shifts in community comp
 
 ### Metabolic Pathway Reconstruction 
 
-////
-
-
----
-# Discussion
-
