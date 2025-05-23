@@ -7,7 +7,7 @@ This study focuses on characterizing the functional roles of uncultivated bacter
 
 The findings contribute valuable insight into the ecological strategies of microbial lineages that are often underrepresented in culture-based studies, providing a clearer picture of microbial function in oxygen-depleted marine environments like the nGOM.
 ## Aim 
-
+The aim of this study is to integrate Metagenomics and Metatranscriptomics to Uncover the Metabolic Roles of Uncultivated Bacterioplankton in the Northern Gulf of Mexico ‘Dead Zone.
 ---
 # Methods and Materials
 
