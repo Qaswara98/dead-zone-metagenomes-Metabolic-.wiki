@@ -1,6 +1,12 @@
 # The "Microbial Dark Matter"
 
 # Introduction
+Coastal hypoxic zones, often referred to as "dead zones," are increasingly common across the globe due to anthropogenic nutrient input and subsequent microbial activity that depletes oxygen in bottom waters. One of the most prominent examples is the northern Gulf of Mexico (nGOM), where recurring low-oxygen conditions have profound impacts on marine ecosystems. Understanding the microbial dynamics within these zones is essential, as microbial communities are key drivers of nutrient transformation and organic matter degradation.
+
+This study focuses on characterizing the functional roles of uncultivated bacterioplankton within the nGOM hypoxic zone. By applying a combination of metagenomic and metatranscriptomic sequencing, researchers reconstructed high-quality genomes from diverse microbial groups, including Marine Group II Archaea, SAR406, SAR202, and several candidate phyla. The analysis revealed widespread activity of aerobic metabolism alongside genes for alternative respiratory processes, such as nitrate and sulfur reduction. Additionally, many of these microbes possess the genetic toolkit to break down complex carbon compounds, suggesting their importance in carbon cycling under low-oxygen conditions.
+
+The findings contribute valuable insight into the ecological strategies of microbial lineages that are often underrepresented in culture-based studies, providing a clearer picture of microbial function in oxygen-depleted marine environments like the nGOM.
+## Aim 
 
 ---
 # Methods and Materials
